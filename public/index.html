@@ -67,29 +67,25 @@
 </head>
 <body>
     <div id="root"></div>
-    <div class="tradingview-widget-container" style="margin-top: 30px;">
-    <div id="tradingview_bnb"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
-    <script type="text/javascript">
-      new TradingView.widget({
-        "width": 1000,
-        "height": 400,
-        "symbol": "BINANCE:BNBUSDT",
-        "interval": "1",
-        "timezone": "Etc/UTC",
-        "theme": "light",
-        "style": "1",
-        "locale": "pt",
-        "toolbar_bg": "#f1f3f6",
-        "enable_publishing": false,
-        "allow_symbol_change": false,
-        "container_id": "tradingview_bnb"
-      });
-    </script>
+    <!-- Gráfico de Velas TradingView -->
+<div class="bot-panel max-w-4xl mx-auto mt-10">
+  <h2 class="text-xl font-bold text-[var(--accent-gold)] mb-4">Gráfico de Velas</h2>
+
+  <div class="mb-4">
+    <label for="pairSelector" class="text-[var(--text-secondary)] mr-2">Escolha o par:</label>
+    <select id="pairSelector" class="bg-[var(--primary-bg)] text-white border border-[var(--border-color)] rounded px-3 py-2">
+      <option value="BINANCE:BNBUSDT">BNB/USDT</option>
+      <option value="BINANCE:BTCUSDT">BTC/USDT</option>
+      <option value="BINANCE:ETHUSDT">ETH/USDT</option>
+      <option value="BINANCE:SOLUSDT">SOL/USDT</option>
+    </select>
+  </div>
+
+  <div class="tradingview-widget-container">
+    <div id="tradingview_chart"></div>
   </div>
 </div>
-
-
+    
     <!-- Utils primeiro -->
     <script type="text/babel" src="utils/binanceService.js"></script>
     <script type="text/babel" src="utils/walletService.js"></script>
@@ -103,5 +99,35 @@
     
     <!-- App principal por último -->
     <script type="text/babel" src="app.js"></script>
+    <script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+  let widget;
+
+  function loadChart(symbol) {
+    if (widget) widget.remove();
+
+    widget = new TradingView.widget({
+      width: "100%",
+      height: 500,
+      symbol: symbol,
+      interval: "1",
+      timezone: "Etc/UTC",
+      theme: "dark",
+      style: "1",
+      locale: "br",
+      toolbar_bg: "#1e1e1e",
+      enable_publishing: false,
+      allow_symbol_change: true,
+      container_id: "tradingview_chart"
+    });
+  }
+
+  document.getElementById("pairSelector").addEventListener("change", function () {
+    loadChart(this.value);
+  });
+
+  // Carrega o gráfico inicial
+  loadChart("BINANCE:BNBUSDT");
+</script>
 </body>
 </html>
