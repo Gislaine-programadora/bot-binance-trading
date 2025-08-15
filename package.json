@@ -1,0 +1,51 @@
+{
+  "name": "bot-binance-trading",
+  "version": "2.0.0",
+  "description": "Bot de trading automatizado para BNB com integração Binance API e transferências BSC",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "dev": "live-server .",
+    "build": "echo 'No build required - vanilla JS app'",
+    "deploy": "echo 'Ready for deployment'"
+  },
+  "keywords": [
+    "bot-trading",
+    "bnb",
+    "binance",
+    "cryptocurrency",
+    "automated-trading",
+    "bsc",
+    "binance-smart-chain",
+    "react",
+    "trading-bot",
+    "crypto-bot",
+    "portfolio-management",
+    "financial-automation"
+  ],
+  "author": "Bot BNB Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bot-bnb/trading-automatizado"
+  },
+  "homepage": "https://bot-bnb.github.io/trading-automatizado",
+  "bugs": {
+    "url": "https://github.com/bot-bnb/trading-automatizado/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1"
+  },
+  "dependencies": {},
+  "browserslist": [
+    ">0.2%",
+    "not dead",
+    "not ie <= 11",
+    "not op_mini all"
+  ]
+}
